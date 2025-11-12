@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreeCharge 协议测试</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        
+        .protocol-group {
+            margin-bottom: 30px;
+        }
+        
+        .group-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #444;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .btn-container {
+            display: grid;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+        
+        .test-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            font-size: 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            box-shadow: 0 2px 8px rgba(79, 172, 254, 0.3);
+        }
+        
+        .test-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(79, 172, 254, 0.5);
+        }
+        
+        .test-btn:active {
+            transform: translateY(0);
+        }
+        
+        .protocol-text {
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            opacity: 0.9;
+        }
+        
+        .btn-label {
+            font-weight: bold;
+        }
+        
+        .info-box {
+            background: #f8f9fa;
+            border-left: 4px solid #4facfe;
+            padding: 15px;
+            margin-top: 30px;
+            border-radius: 5px;
+        }
+        
+        .info-box h3 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        
+        .info-box ul {
+            margin-left: 20px;
+            color: #666;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+        
+        .info-box p {
+            margin-top: 10px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        
+        .log {
+            margin-top: 20px;
+            padding: 15px;
+            background: #2d3748;
+            color: #00ff00;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        .log-entry {
+            margin-bottom: 5px;
+        }
+        
+        .timestamp {
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔗 FreeCharge 协议测试工具</h1>
+        <p class="subtitle">点击不同的按钮测试各种 FreeCharge 协议格式</p>
+        
+        <!-- 基础协议 -->
+        <div class="protocol-group">
+            <div class="group-title">📱 基础协议</div>
+            <div class="btn-container">
+                <a href="freecharge://" class="test-btn" data-protocol="freecharge://">
+                    <span class="btn-label">协议 1</span>
+                    <span class="protocol-text">freecharge://</span>
+                </a>
+                
+                <a href="freecharge://open" class="test-btn" data-protocol="freecharge://open">
+                    <span class="btn-label">协议 2</span>
+                    <span class="protocol-text">freecharge://open</span>
+                </a>
+                
+                <a href="freecharge://home" class="test-btn" data-protocol="freecharge://home">
+                    <span class="btn-label">协议 3</span>
+                    <span class="protocol-text">freecharge://home</span>
+                </a>
+                
+                <a href="freecharge://main" class="test-btn" data-protocol="freecharge://main">
+                    <span class="btn-label">协议 4</span>
+                    <span class="protocol-text">freecharge://main</span>
+                </a>
+                
+                <a href="freecharge://app" class="test-btn" data-protocol="freecharge://app">
+                    <span class="btn-label">协议 5</span>
+                    <span class="protocol-text">freecharge://app</span>
+                </a>
+            </div>
+        </div>
+        
+        <!-- 包名格式协议 -->
+        <div class="protocol-group">
+            <div class="group-title">📦 包名格式</div>
+            <div class="btn-container">
+                <a href="com.freecharge://" class="test-btn" data-protocol="com.freecharge://">
+                    <span class="btn-label">协议 6</span>
+                    <span class="protocol-text">com.freecharge://</span>
+                </a>
+                
+                <a href="com.freecharge.android://" class="test-btn" data-protocol="com.freecharge.android://">
+                    <span class="btn-label">协议 7</span>
+                    <span class="protocol-text">com.freecharge.android://</span>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Android Intent 格式 -->
+        <div class="protocol-group">
+            <div class="group-title">🤖 Android Intent 格式</div>
+            <div class="btn-container">
+                <a href="intent://open#Intent;scheme=freecharge;package=com.freecharge.android;end" class="test-btn" data-protocol="intent://...">
+                    <span class="btn-label">协议 8</span>
+                    <span class="protocol-text">intent://open#Intent;scheme=freecharge...</span>
+                </a>
+                
+                <a href="intent://home#Intent;scheme=freecharge;package=com.freecharge.android;end" class="test-btn" data-protocol="intent://...">
+                    <span class="btn-label">协议 9</span>
+                    <span class="protocol-text">intent://home#Intent;scheme=freecharge...</span>
+                </a>
+            </div>
+        </div>
+        
+        <!-- 支付协议（带参数） -->
+        <div class="protocol-group">
+            <div class="group-title">💰 支付协议（带参数）</div>
+            <div class="btn-container">
+                <a href="freecharge://pay" class="test-btn" data-protocol="freecharge://pay">
+                    <span class="btn-label">协议 10</span>
+                    <span class="protocol-text">freecharge://pay</span>
+                </a>
+                
+                <a href="freecharge://pay?amount=100" class="test-btn" data-protocol="freecharge://pay?amount=100">
+                    <span class="btn-label">协议 11</span>
+                    <span class="protocol-text">freecharge://pay?amount=100</span>
+                </a>
+                
+                <a href="freecharge://payment?amount=100" class="test-btn" data-protocol="freecharge://payment?amount=100">
+                    <span class="btn-label">协议 12</span>
+                    <span class="protocol-text">freecharge://payment?amount=100</span>
+                </a>
+                
+                <a href="freecharge://pay?amount=100&mobile=9876543210" class="test-btn" data-protocol="freecharge://pay?amount=100&mobile=9876543210">
+                    <span class="btn-label">协议 13</span>
+                    <span class="protocol-text">freecharge://pay?amount=100&mobile=9876543210</span>
+                </a>
+                
+                <a href="freecharge://pay?amount=100&recipient=9876543210" class="test-btn" data-protocol="freecharge://pay?amount=100&recipient=9876543210">
+                    <span class="btn-label">协议 14</span>
+                    <span class="protocol-text">freecharge://pay?amount=100&recipient=9876543210</span>
+                </a>
+                
+                <a href="freecharge://pay?amount=100&phone=9876543210" class="test-btn" data-protocol="freecharge://pay?amount=100&phone=9876543210">
+                    <span class="btn-label">协议 15</span>
+                    <span class="protocol-text">freecharge://pay?amount=100&phone=9876543210</span>
+                </a>
+                
+                <a href="freecharge://pay?amount=100&merchant_id=12345&order_id=67890" class="test-btn" data-protocol="freecharge://pay?amount=100&merchant_id=12345&order_id=67890">
+                    <span class="btn-label">协议 16</span>
+                    <span class="protocol-text">freecharge://pay?amount=100&merchant_id=12345...</span>
+                </a>
+                
+                <a href="freecharge://sendmoney?amount=100&to=9876543210" class="test-btn" data-protocol="freecharge://sendmoney?amount=100&to=9876543210">
+                    <span class="btn-label">协议 17</span>
+                    <span class="protocol-text">freecharge://sendmoney?amount=100&to=9876543210</span>
+                </a>
+                
+                <a href="freecharge://transfer?amount=100&mobile=9876543210" class="test-btn" data-protocol="freecharge://transfer?amount=100&mobile=9876543210">
+                    <span class="btn-label">协议 18</span>
+                    <span class="protocol-text">freecharge://transfer?amount=100&mobile=9876543210</span>
+                </a>
+            </div>
+        </div>
+        
+        <!-- UPI 格式支付 -->
+        <div class="protocol-group">
+            <div class="group-title">🏦 UPI 格式支付</div>
+            <div class="btn-container">
+                <a href="upi://pay?pa=merchant@freecharge&pn=MerchantName&am=100&cu=INR" class="test-btn" data-protocol="upi://pay?pa=merchant@freecharge...">
+                    <span class="btn-label">协议 19</span>
+                    <span class="protocol-text">upi://pay?pa=merchant@freecharge&pn=MerchantName...</span>
+                </a>
+                
+                <a href="freecharge://upi/pay?pa=merchant@paytm&am=100" class="test-btn" data-protocol="freecharge://upi/pay?pa=merchant@paytm&am=100">
+                    <span class="btn-label">协议 20</span>
+                    <span class="protocol-text">freecharge://upi/pay?pa=merchant@paytm...</span>
+                </a>
+                
+                <a href="freecharge://upi?pa=merchant@upi&am=100" class="test-btn" data-protocol="freecharge://upi?pa=merchant@upi&am=100">
+                    <span class="btn-label">协议 21</span>
+                    <span class="protocol-text">freecharge://upi?pa=merchant@upi&am=100</span>
+                </a>
+            </div>
+        </div>
+        
+        <!-- 充值和账单支付 -->
+        <div class="protocol-group">
+            <div class="group-title">🔋 充值 & 账单支付</div>
+            <div class="btn-container">
+                <a href="freecharge://recharge" class="test-btn" data-protocol="freecharge://recharge">
+                    <span class="btn-label">协议 22</span>
+                    <span class="protocol-text">freecharge://recharge</span>
+                </a>
+                
+                <a href="freecharge://recharge?mobile=9876543210" class="test-btn" data-protocol="freecharge://recharge?mobile=9876543210">
+                    <span class="btn-label">协议 23</span>
+                    <span class="protocol-text">freecharge://recharge?mobile=9876543210</span>
+                </a>
+                
+                <a href="freecharge://recharge?mobile=9876543210&amount=100" class="test-btn" data-protocol="freecharge://recharge?mobile=9876543210&amount=100">
+                    <span class="btn-label">协议 24</span>
+                    <span class="protocol-text">freecharge://recharge?mobile=9876543210&amount=100</span>
+                </a>
+                
+                <a href="freecharge://bills" class="test-btn" data-protocol="freecharge://bills">
+                    <span class="btn-label">协议 25</span>
+                    <span class="protocol-text">freecharge://bills</span>
+                </a>
+                
+                <a href="freecharge://billpayment" class="test-btn" data-protocol="freecharge://billpayment">
+                    <span class="btn-label">协议 26</span>
+                    <span class="protocol-text">freecharge://billpayment</span>
+                </a>
+            </div>
+        </div>
+        
+        <!-- 其他功能 -->
+        <div class="protocol-group">
+            <div class="group-title">🔄 其他功能</div>
+            <div class="btn-container">
+                <a href="freecharge://wallet" class="test-btn" data-protocol="freecharge://wallet">
+                    <span class="btn-label">协议 27</span>
+                    <span class="protocol-text">freecharge://wallet</span>
+                </a>
+                
+                <a href="freecharge://offers" class="test-btn" data-protocol="freecharge://offers">
+                    <span class="btn-label">协议 28</span>
+                    <span class="protocol-text">freecharge://offers</span>
+                </a>
+                
+                <a href="freecharge://deals" class="test-btn" data-protocol="freecharge://deals">
+                    <span class="btn-label">协议 29</span>
+                    <span class="protocol-text">freecharge://deals</span>
+                </a>
+                
+                <a href="freecharge://scan" class="test-btn" data-protocol="freecharge://scan">
+                    <span class="btn-label">协议 30</span>
+                    <span class="protocol-text">freecharge://scan</span>
+                </a>
+                
+                <a href="freecharge://qr" class="test-btn" data-protocol="freecharge://qr">
+                    <span class="btn-label">协议 31</span>
+                    <span class="protocol-text">freecharge://qr</span>
+                </a>
+                
+                <a href="freecharge://history" class="test-btn" data-protocol="freecharge://history">
+                    <span class="btn-label">协议 32</span>
+                    <span class="protocol-text">freecharge://history</span>
+                </a>
+            </div>
+        </div>
+        
+        <!-- 信息提示 -->
+        <div class="info-box">
+            <h3>💡 使用说明</h3>
+            <ul>
+                <li>在<strong>移动设备</strong>上打开此页面效果最佳</li>
+                <li>确保设备上已安装 <strong>FreeCharge</strong> 应用</li>
+                <li>点击按钮后，如果应用未启动，说明该协议不正确</li>
+                <li>查看下方日志了解点击了哪个协议</li>
+                <li>如果页面跳转到应用商店，说明应用未安装</li>
+            </ul>
+        </div>
+        
+        <!-- 支付参数说明 -->
+        <div class="info-box">
+            <h3>💰 支付协议参数说明</h3>
+            <ul>
+                <li><strong>amount</strong> - 支付/充值金额（单位：卢比 INR）</li>
+                <li><strong>mobile / phone / recipient / to</strong> - 收款人/充值手机号</li>
+                <li><strong>merchant_id</strong> - 商户ID</li>
+                <li><strong>order_id</strong> - 订单编号</li>
+                <li><strong>pa</strong> (UPI) - 收款人 UPI 地址</li>
+                <li><strong>pn</strong> (UPI) - 收款人姓名</li>
+                <li><strong>cu</strong> (UPI) - 货币单位（如 INR）</li>
+                <li><strong>am</strong> (UPI) - 金额</li>
+            </ul>
+            <p style="margin-top: 10px; color: #e74c3c; font-weight: bold;">
+                ⚠️ 注意：这些是推测的协议格式。实际协议需要查看 FreeCharge 官方文档或通过测试确认。
+            </p>
+        </div>
+        
+        <!-- 日志区域 -->
+        <div class="log" id="logArea">
+            <div class="log-entry">
+                <span class="timestamp">[系统]</span> FreeCharge 测试工具已就绪，点击任意按钮开始测试
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // 获取所有测试按钮
+        const buttons = document.querySelectorAll('.test-btn');
+        const logArea = document.getElementById('logArea');
+        
+        // 添加日志
+        function addLog(protocol, message) {
+            const timestamp = new Date().toLocaleTimeString('zh-CN');
+            const logEntry = document.createElement('div');
+            logEntry.className = 'log-entry';
+            logEntry.innerHTML = `<span class="timestamp">[${timestamp}]</span> ${message}: <strong>${protocol}</strong>`;
+            logArea.appendChild(logEntry);
+            logArea.scrollTop = logArea.scrollHeight;
+        }
+        
+        // 为每个按钮添加点击事件
+        buttons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                const protocol = this.getAttribute('data-protocol');
+                addLog(protocol, '尝试唤醒 FreeCharge 应用');
+                
+                // 检测应用是否启动（简单方法）
+                let hidden = false;
+                const visibilityChange = function() {
+                    if (document.hidden) {
+                        hidden = true;
+                        addLog(protocol, '✅ 可能成功（页面失焦）');
+                    }
+                };
+                
+                document.addEventListener('visibilitychange', visibilityChange);
+                
+                // 2秒后检查
+                setTimeout(function() {
+                    document.removeEventListener('visibilitychange', visibilityChange);
+                    if (!hidden && document.visibilityState === 'visible') {
+                        addLog(protocol, '❌ 可能失败（应用未启动）');
+                    }
+                }, 2000);
+            });
+        });
+        
+        // 页面加载完成
+        window.addEventListener('load', function() {
+            addLog('系统', '页面加载完成');
+            addLog('提示', '建议在移动设备上测试 FreeCharge 协议');
+        });
+    </script>
+</body>
+</html>
