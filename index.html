@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MobiKwik 协议测试</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        
+        .protocol-group {
+            margin-bottom: 30px;
+        }
+        
+        .group-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #444;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .btn-container {
+            display: grid;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+        
+        .test-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            font-size: 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+        }
+        
+        .test-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.5);
+        }
+        
+        .test-btn:active {
+            transform: translateY(0);
+        }
+        
+        .protocol-text {
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            opacity: 0.9;
+        }
+        
+        .btn-label {
+            font-weight: bold;
+        }
+        
+        .info-box {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin-top: 30px;
+            border-radius: 5px;
+        }
+        
+        .info-box h3 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        
+        .info-box ul {
+            margin-left: 20px;
+            color: #666;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+        
+        .log {
+            margin-top: 20px;
+            padding: 15px;
+            background: #2d3748;
+            color: #00ff00;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        .log-entry {
+            margin-bottom: 5px;
+        }
+        
+        .timestamp {
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔗 MobiKwik 协议测试工具</h1>
+        <p class="subtitle">点击不同的按钮测试各种协议格式</p>
+        
+        <!-- 基础协议 -->
+        <div class="protocol-group">
+            <div class="group-title">📱 基础协议</div>
+            <div class="btn-container">
+                <a href="mobikwik://" class="test-btn" data-protocol="mobikwik://">
+                    <span class="btn-label">协议 1</span>
+                    <span class="protocol-text">mobikwik://</span>
+                </a>
+                
+                <a href="mobikwik://open" class="test-btn" data-protocol="mobikwik://open">
+                    <span class="btn-label">协议 2</span>
+                    <span class="protocol-text">mobikwik://open</span>
+                </a>
+                
+                <a href="mobikwik://home" class="test-btn" data-protocol="mobikwik://home">
+                    <span class="btn-label">协议 3</span>
+                    <span class="protocol-text">mobikwik://home</span>
+                </a>
+                
+                <a href="mobikwik://main" class="test-btn" data-protocol="mobikwik://main">
+                    <span class="btn-label">协议 4</span>
+                    <span class="protocol-text">mobikwik://main</span>
+                </a>
+            </div>
+        </div>
+        
+        <!-- 包名格式协议 -->
+        <div class="protocol-group">
+            <div class="group-title">📦 包名格式</div>
+            <div class="btn-container">
+                <a href="com.mobikwik://" class="test-btn" data-protocol="com.mobikwik://">
+                    <span class="btn-label">协议 5</span>
+                    <span class="protocol-text">com.mobikwik://</span>
+                </a>
+                
+                <a href="com.mobikwik.wallet://" class="test-btn" data-protocol="com.mobikwik.wallet://">
+                    <span class="btn-label">协议 6</span>
+                    <span class="protocol-text">com.mobikwik.wallet://</span>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Intent 格式 (Android) -->
+        <div class="protocol-group">
+            <div class="group-title">🤖 Android Intent 格式</div>
+            <div class="btn-container">
+                <a href="intent://open#Intent;scheme=mobikwik;package=com.mobikwik;end" class="test-btn" data-protocol="intent://...">
+                    <span class="btn-label">协议 7</span>
+                    <span class="protocol-text">intent://open#Intent;scheme=mobikwik...</span>
+                </a>
+                
+                <a href="intent://home#Intent;scheme=mobikwik;package=com.mobikwik.wallet;end" class="test-btn" data-protocol="intent://...">
+                    <span class="btn-label">协议 8</span>
+                    <span class="protocol-text">intent://home#Intent;scheme=mobikwik...</span>
+                </a>
+            </div>
+        </div>
+        
+        <!-- 其他可能的格式 -->
+        <div class="protocol-group">
+            <div class="group-title">🔄 其他变体</div>
+            <div class="btn-container">
+                <a href="mobikwik://app" class="test-btn" data-protocol="mobikwik://app">
+                    <span class="btn-label">协议 9</span>
+                    <span class="protocol-text">mobikwik://app</span>
+                </a>
+                
+                <a href="mobikwik://launch" class="test-btn" data-protocol="mobikwik://launch">
+                    <span class="btn-label">协议 10</span>
+                    <span class="protocol-text">mobikwik://launch</span>
+                </a>
+                
+                <a href="mobikwik://wallet" class="test-btn" data-protocol="mobikwik://wallet">
+                    <span class="btn-label">协议 11</span>
+                    <span class="protocol-text">mobikwik://wallet</span>
+                </a>
+                
+                <a href="mobikwik://pay" class="test-btn" data-protocol="mobikwik://pay">
+                    <span class="btn-label">协议 12</span>
+                    <span class="protocol-text">mobikwik://pay</span>
+                </a>
+            </div>
+        </div>
+        
+        <!-- 信息提示 -->
+        <div class="info-box">
+            <h3>💡 使用说明</h3>
+            <ul>
+                <li>在<strong>移动设备</strong>上打开此页面效果最佳</li>
+                <li>确保设备上已安装 MobiKwik 应用</li>
+                <li>点击按钮后，如果应用未启动，说明该协议不正确</li>
+                <li>查看下方日志了解点击了哪个协议</li>
+                <li>如果页面跳转到应用商店，说明应用未安装</li>
+            </ul>
+        </div>
+        
+        <!-- 日志区域 -->
+        <div class="log" id="logArea">
+            <div class="log-entry">
+                <span class="timestamp">[系统]</span> 测试工具已就绪，点击任意按钮开始测试
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // 获取所有测试按钮
+        const buttons = document.querySelectorAll('.test-btn');
+        const logArea = document.getElementById('logArea');
+        
+        // 添加日志
+        function addLog(protocol, message) {
+            const timestamp = new Date().toLocaleTimeString('zh-CN');
+            const logEntry = document.createElement('div');
+            logEntry.className = 'log-entry';
+            logEntry.innerHTML = `<span class="timestamp">[${timestamp}]</span> ${message}: <strong>${protocol}</strong>`;
+            logArea.appendChild(logEntry);
+            logArea.scrollTop = logArea.scrollHeight;
+        }
+        
+        // 为每个按钮添加点击事件
+        buttons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                const protocol = this.getAttribute('data-protocol');
+                addLog(protocol, '尝试唤醒应用');
+                
+                // 检测应用是否启动（简单方法）
+                let hidden = false;
+                const visibilityChange = function() {
+                    if (document.hidden) {
+                        hidden = true;
+                        addLog(protocol, '✅ 可能成功（页面失焦）');
+                    }
+                };
+                
+                document.addEventListener('visibilitychange', visibilityChange);
+                
+                // 2秒后检查
+                setTimeout(function() {
+                    document.removeEventListener('visibilitychange', visibilityChange);
+                    if (!hidden && document.visibilityState === 'visible') {
+                        addLog(protocol, '❌ 可能失败（应用未启动）');
+                    }
+                }, 2000);
+            });
+        });
+        
+        // 页面加载完成
+        window.addEventListener('load', function() {
+            addLog('系统', '页面加载完成');
+            addLog('提示', '建议在移动设备上测试');
+        });
+    </script>
+</body>
+</html>
